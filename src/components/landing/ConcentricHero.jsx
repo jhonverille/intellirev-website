@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PopupModal } from 'react-calendly';
+import { site } from '../../config/site';
 
 const ConcentricHero = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -53,7 +54,7 @@ const ConcentricHero = () => {
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
                     </span>
-                    Intelligence Revolutionized
+                    {site.launched ? 'Intelligence Revolutionized' : 'Launching Soon'}
                 </motion.div>
 
                 <div className="space-y-4">
@@ -61,7 +62,7 @@ const ConcentricHero = () => {
                         variants={containerVariants}
                         initial="hidden"
                         animate="visible"
-                        className="text-7xl md:text-9xl font-black tracking-tighter leading-none text-white"
+                        className="text-[3.4rem] sm:text-7xl md:text-9xl font-black tracking-tighter leading-none text-white"
                     >
                         {"INTELLIREV".split("").map((char, i) => (
                             <motion.span key={i} variants={charVariants} className="inline-block">
@@ -77,7 +78,7 @@ const ConcentricHero = () => {
                             animate={{ y: 0, opacity: 1 }}
                             exit={{ y: -20, opacity: 0 }}
                             transition={{ duration: 0.5, ease: "circOut" }}
-                            className="text-5xl md:text-7xl font-black text-orange-500 uppercase tracking-tight drop-shadow-[0_0_30px_rgba(249,115,22,0.3)]"
+                            className="text-4xl sm:text-5xl md:text-7xl font-black text-orange-500 uppercase tracking-tight drop-shadow-[0_0_30px_rgba(249,115,22,0.3)]"
                         >
                             {words[wordIndex]}
                         </motion.span>
@@ -90,8 +91,7 @@ const ConcentricHero = () => {
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1, delay: 1 }}
                 >
-                    Building the next generation of <span className="text-white">autonomous digital intelligence</span>.
-                    We automate complexity so you can lead the future.
+                    We connect your apps, automate repetitive work and build <span className="text-white">AI assistants</span> that help your team.
                 </motion.p>
 
                 <motion.div
@@ -101,12 +101,12 @@ const ConcentricHero = () => {
                     transition={{ duration: 0.8, delay: 1.2 }}
                 >
                     <motion.button
-                        onClick={() => setIsOpen(true)}
+                        onClick={() => (site.launched ? setIsOpen(true) : document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }))}
                         whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(249,115,22,0.4)" }}
                         whileTap={{ scale: 0.95 }}
                         className="px-12 py-6 bg-orange-500 text-black font-black rounded-full transition-all uppercase tracking-tighter text-xl shadow-lg"
                     >
-                        Book a Call
+                        {site.launched ? 'Book a Call' : 'Get in Touch'}
                     </motion.button>
                     <motion.button
                         whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.05)" }}
@@ -120,7 +120,7 @@ const ConcentricHero = () => {
             </div>
 
             <PopupModal
-                url="https://calendly.com/intellirev-space"
+                url={site.bookingUrl}
                 onModalClose={() => setIsOpen(false)}
                 open={isOpen}
                 rootElement={document.getElementById('root')}

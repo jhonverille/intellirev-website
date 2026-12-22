@@ -1,40 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useCMS } from '../../hooks/useCMS';
+import { testimonials } from '../../config/testimonials';
 
-const defaultTestimonials = [
-    {
-        name: "Alex Thorne",
-        role: "CEO, TechNova",
-        text: "Intellirev didn't just automate our workflows; they redefined what we thought was possible with AI. Our efficiency soared by 40% in the first quarter.",
-        img: "https://i.pravatar.cc/150?u=alex"
-    },
-    {
-        name: "Sarah Chen",
-        role: "Ops Director, Aurora",
-        text: "The 24/7 AI Chatbot implementation was flawless. It handles 80% of our support volume with higher satisfaction ratings than our human agents.",
-        img: "https://i.pravatar.cc/150?u=sarah"
-    },
-    {
-        name: "Michael Ross",
-        role: "Founder, Specter Systems",
-        text: "The speed of integration was mind-blowing. We went from manual data entry to a fully autonomous pipeline in less than two weeks.",
-        img: "https://i.pravatar.cc/150?u=michael"
-    },
-    {
-        name: "Elena Vance",
-        role: "Technical Lead, Black Mesa",
-        text: "Their multi-agent orchestration is years ahead of the competition. It's the engine driving our entire research division now.",
-        img: "https://i.pravatar.cc/150?u=elena"
-    }
-];
 
 const Testimonials = () => {
-    const { data: cmsTestimonials, loading } = useCMS('testimonials');
-    const displayTestimonials = cmsTestimonials && cmsTestimonials.length > 0 ? cmsTestimonials : defaultTestimonials;
+    if (testimonials.length === 0) return null;
 
     // Create a double list for seamless looping
-    const infiniteTestimonials = [...displayTestimonials, ...displayTestimonials];
+    const infiniteTestimonials = [...testimonials, ...testimonials];
 
     return (
         <section id="testimonials" className="py-32 overflow-hidden">
@@ -44,7 +17,7 @@ const Testimonials = () => {
                         Client <span className="text-orange-500">Intelligence</span>
                     </h2>
                     <p className="text-gray-500 max-w-xl text-lg font-medium">
-                        Real results from global partners who have integrated our autonomous systems.
+                        What clients have said.
                     </p>
                 </div>
             </div>

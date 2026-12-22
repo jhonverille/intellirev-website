@@ -1,40 +1,34 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useCMS } from '../../hooks/useCMS';
 
-const defaultServices = [
+const services = [
     {
         title: "24/7 AI Chatbot",
-        desc: "Infinite scalability with intelligent customer support agents.",
+        desc: "Answers common customer questions day or night, and hands over the rest.",
         iconName: "MessageSquare",
-        stats: "99.9% uptime"
+        stats: "RAG / Vector search"
     },
     {
         title: "Automated Workflows",
-        desc: "Seamlessly integrate AI into your existing business pipeline.",
+        desc: "Connects your apps so repetitive work runs on its own.",
         iconName: "Zap",
-        stats: "40% efficiency boost"
+        stats: "n8n / Make / Zapier"
     },
     {
-        title: "Expert SEO",
-        desc: "AI-driven content optimization for search dominance.",
+        title: "AI-Powered SEO",
+        desc: "AI-assisted keyword research and website audits.",
         iconName: "Search",
-        stats: "Top 1% rankings"
+        stats: "Keywords / Audits"
     },
     {
         title: "AI Content Generation",
-        desc: "High-quality, brand-consistent content at lightning speed.",
+        desc: "Drafts and schedules social posts that match your brand.",
         iconName: "PenTool",
-        stats: "10x output"
+        stats: "Text / Image / Video"
     }
 ];
 
 const ServicesSection = () => {
-    const { data: cmsServices, loading } = useCMS('services');
-
-    // Use CMS data if available, otherwise fall back to defaults
-    const displayServices = cmsServices && cmsServices.length > 0 ? cmsServices : defaultServices;
-
     return (
         <section id="services" className="relative py-32 px-6 overflow-hidden">
             {/* Video Background */}
@@ -59,16 +53,16 @@ const ServicesSection = () => {
                         Our <span className="text-orange-500">Capabilities</span>
                     </h2>
                     <p className="text-gray-500 max-w-xl text-lg font-medium">
-                        We provide precision-engineered AI solutions that drive real-world business outcomes.
+                        What we build.
                     </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {displayServices.map((service, i) => {
+                    {services.map((service, i) => {
 
                         return (
                             <motion.div
-                                key={service.id || i}
+                                key={service.title}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}

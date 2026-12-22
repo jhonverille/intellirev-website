@@ -1,21 +1,9 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Cpu, BarChart3, Layers } from 'lucide-react';
+import { X, ExternalLink } from 'lucide-react';
 
 const ProjectModal = ({ project, isOpen, onClose }) => {
     if (!project) return null;
-
-    // Enhanced sample data for the case study details
-    const details = project.details || {
-        problem: "Traditional systems were unable to scale with the increasing complexity of global data flows, leading to significant delays and manual errors.",
-        solution: "We implemented a custom multi-agent AI architecture that autonomously handles data routing and predictive analysis in real-time.",
-        metrics: [
-            { label: "Efficiency", value: "85%", icon: <BarChart3 className="w-4 h-4" /> },
-            { label: "Latency", value: "-120ms", icon: <Cpu className="w-4 h-4" /> },
-            { label: "Automated", value: "99.9%", icon: <Layers className="w-4 h-4" /> }
-        ],
-        techStack: ["React", "Python", "PyTorch", "AWS Lambda", "Pinecone"]
-    };
 
     return (
         <AnimatePresence>
@@ -96,29 +84,12 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                                     </p>
                                 </div>
 
-                                {/* Metrics Grid */}
-                                <div className="grid grid-cols-3 gap-4">
-                                    {details.metrics.map((metric, i) => (
-                                        <div key={i} className="bg-white/5 border border-white/5 p-4 rounded-2xl">
-                                            <div className="text-orange-500 mb-2">{metric.icon}</div>
-                                            <div className="text-xl font-black text-white">{metric.value}</div>
-                                            <div className="text-[10px] text-gray-500 uppercase font-bold tracking-wider">{metric.label}</div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                {/* Problem & Solution */}
+                                {/* Problem */}
                                 <div className="space-y-6">
                                     <div>
                                         <h4 className="text-sm font-bold uppercase tracking-widest text-white mb-3">The Challenge</h4>
                                         <p className="text-gray-500 text-sm leading-relaxed">
-                                            {details.problem}
-                                        </p>
-                                    </div>
-                                    <div>
-                                        <h4 className="text-sm font-bold uppercase tracking-widest text-white mb-3">The Solution</h4>
-                                        <p className="text-gray-500 text-sm leading-relaxed">
-                                            {details.solution}
+                                            {project.problem}
                                         </p>
                                     </div>
                                 </div>
@@ -127,7 +98,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                                 <div>
                                     <h4 className="text-sm font-bold uppercase tracking-widest text-white mb-4">Core Technology</h4>
                                     <div className="flex flex-wrap gap-2">
-                                        {details.techStack.map((tech, i) => (
+                                        {project.techStack.map((tech, i) => (
                                             <span key={i} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                                                 {tech}
                                             </span>
@@ -136,18 +107,16 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                                 </div>
 
                                 {/* Actions */}
-                                {project.demoUrl && (
-                                    <div className="pt-6 flex gap-4">
+                                                                    <div className="pt-6 flex gap-4">
                                         <a
-                                            href={project.demoUrl}
+                                            href="https://portfolio.intellirev.space/#projects"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="flex-1 bg-orange-500 hover:bg-orange-600 text-black px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
                                         >
-                                            Launch Demo <ExternalLink className="w-4 h-4" />
+                                            See Our Founder&apos;s Portfolio <ExternalLink className="w-4 h-4" />
                                         </a>
                                     </div>
-                                )}
                             </div>
                         </div>
                     </motion.div>

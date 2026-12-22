@@ -1,40 +1,47 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useCMS } from '../../hooks/useCMS';
 import ProjectModal from './ProjectModal';
 
-const defaultProjects = [
+// Real projects by Jhon Verille, as described on portfolio.intellirev.space
+const projects = [
     {
-        title: "Eco-Trend AI",
-        desc: "Real-time economic forecasting for global markets.",
-        info: "Machine Learning / Analytics"
+        title: "Resume Screening",
+        info: "Human Resources",
+        desc: "Automates the first review of incoming job applications.",
+        problem: "HR teams were overwhelmed by a high volume of applications, spending hours screening resumes by hand and struggling to see which recruitment channels worked best.",
+        techStack: ["n8n", "Google Forms", "Google Sheets"]
     },
     {
-        title: "NeuroFlow",
-        desc: "Autonomous workflow optimization for enterprise scale.",
-        info: "Workflow Automation"
+        title: "Interview Scheduling",
+        info: "Human Resources",
+        desc: "Coordinates interview bookings without the back-and-forth.",
+        problem: "Coordinating interviews was manual and error-prone, with HR staff juggling emails, calendar invites and Zoom links.",
+        techStack: ["n8n", "Google Sheets", "Google Calendar"]
     },
     {
-        title: "Syncron AI",
-        desc: "Multi-agent orchestration for supply chain logistics.",
-        info: "Multi-Agent Systems"
+        title: "Invoice Tracking",
+        info: "Finance",
+        desc: "Tracks invoices and payments, and handles follow-ups.",
+        problem: "Inconsistent invoicing, missed payments and slow manual follow-ups were hurting cash flow and client relationships.",
+        techStack: ["n8n", "Google Sheets", "Gmail"]
     },
     {
-        title: "Alpha-Core",
-        desc: "Next-gen neural architecture search for decentralized computing.",
-        info: "Neural Networks"
+        title: "Social Media Content",
+        info: "Marketing",
+        desc: "Keeps a daily posting schedule running.",
+        problem: "Keeping up a consistent daily presence took too much time, which led to missed posts and ignored seasonal trends.",
+        techStack: ["n8n", "Facebook Graph API", "Google Sheets"]
     },
     {
-        title: "Lumina Vision",
-        desc: "Advanced computer vision for industrial precision.",
-        info: "Computer Vision"
+        title: "Messenger Chatbot",
+        info: "AI Chatbot",
+        desc: "Answers vehicle inquiries and books appointments in Messenger.",
+        problem: "A car dealership was losing leads to slow replies and disorganized appointment scheduling on Facebook Messenger.",
+        techStack: ["n8n", "Facebook Messenger API", "Meta Graph API"]
     }
 ];
 
 const ProjectGallery = () => {
-    const { data: cmsProjects, loading } = useCMS('projects');
-    const displayProjects = cmsProjects && cmsProjects.length > 0 ? cmsProjects : defaultProjects;
-
     const constraintsRef = useRef(null);
     const [width, setWidth] = useState(0);
     const [selectedProject, setSelectedProject] = useState(null);
@@ -50,7 +57,7 @@ const ProjectGallery = () => {
         updateWidth();
         window.addEventListener('resize', updateWidth);
         return () => window.removeEventListener('resize', updateWidth);
-    }, [displayProjects]);
+    }, []);
 
     return (
         <section id="work" className="py-32 px-6 bg-[#050505] overflow-hidden">
@@ -63,10 +70,10 @@ const ProjectGallery = () => {
             >
                 <div className="mb-20 text-right">
                     <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter">
-                        Selected <span className="text-orange-500">Deployments</span>
+                        Selected <span className="text-orange-500">Projects</span>
                     </h2>
                     <p className="text-gray-500 max-w-xl ml-auto text-lg font-medium mt-4">
-                        A showcase of our most impactful AI implementations. <br />
+                        Automation projects built by our founder, Jhon Verille. <br />
                         <span className="text-orange-500/50 text-sm uppercase tracking-widest font-bold">Click and drag to explore →</span>
                     </p>
                 </div>
@@ -82,9 +89,9 @@ const ProjectGallery = () => {
                         whileTap={{ cursor: "grabbing" }}
                         className="flex gap-10 cursor-grab px-4 pb-10"
                     >
-                        {displayProjects.map((project, i) => (
+                        {projects.map((project, i) => (
                             <motion.div
-                                key={project.id || i}
+                                key={project.title}
                                 initial={{ opacity: 0, x: 100 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
@@ -109,7 +116,7 @@ const ProjectGallery = () => {
                                         onClick={() => setSelectedProject(project)}
                                         className="w-fit px-6 py-2 border border-white/20 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all mt-4"
                                     >
-                                        View Case Study
+                                        View Project
                                     </button>
                                 </div>
 
