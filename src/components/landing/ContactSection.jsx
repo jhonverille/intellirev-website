@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Calendar, ExternalLink } from 'lucide-react';
 import { PopupModal } from 'react-calendly';
 import { site } from '../../config/site';
+import BackgroundVideo from '../common/BackgroundVideo';
 
 
 const ContactSection = () => {
@@ -9,15 +10,7 @@ const ContactSection = () => {
 
     return (
         <section id="contact" className="relative py-32 px-6 overflow-hidden">
-            <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover z-0 opacity-50"
-            >
-                <source src="/contact-bg.mp4" type="video/mp4" />
-            </video>
+            <BackgroundVideo src="/contact-bg.mp4" />
 
             {/* Background Overlay for depth */}
             <div className="absolute inset-0 bg-[#000000]/40 z-1" />

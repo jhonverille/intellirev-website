@@ -34,7 +34,7 @@ const LandingPage = () => {
             <footer className="py-20 px-6 border-t border-white/5">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="flex items-center gap-2 grayscale brightness-50">
-                        <img src="/brand_full.jpg" alt="Intellirev AI Logo" className="h-8 w-auto object-contain rounded-sm" />
+                        <img src="/brand_full-144.webp" alt="Intellirev AI Logo" className="h-8 w-auto object-contain rounded-sm" />
                         <span className="text-sm font-black uppercase tracking-tighter">Intellirev AI</span>
                     </div>
                     <p className="text-xs text-gray-500 text-center">

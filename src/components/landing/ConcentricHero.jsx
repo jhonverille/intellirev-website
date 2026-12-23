@@ -34,7 +34,7 @@ const ConcentricHero = () => {
             <div
                 className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-60 mix-blend-luminosity lg:mix-blend-normal"
                 style={{
-                    backgroundImage: 'url("/metal_bg.png")',
+                    backgroundImage: 'url("/metal_bg.webp")',
                     backgroundSize: 'cover',
                 }}
             >

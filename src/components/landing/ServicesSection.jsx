@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import BackgroundVideo from '../common/BackgroundVideo';
 
 const services = [
     {
@@ -32,15 +33,7 @@ const ServicesSection = () => {
     return (
         <section id="services" className="relative py-32 px-6 overflow-hidden">
             {/* Video Background */}
-            <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover z-0 opacity-50"
-            >
-                <source src="/services-bg.mp4" type="video/mp4" />
-            </video>
+            <BackgroundVideo src="/services-bg.mp4" />
 
             {/* Background Overlays */}
             <div className="absolute inset-0 bg-black/40 z-1" />

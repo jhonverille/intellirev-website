@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
+@theme static {
+    --font-inter: 'Inter Variable', system-ui, sans-serif;
+    --font-outfit: 'Outfit Variable', system-ui, sans-serif;
+    /* Outfit is narrow already, so the default -0.05em runs words together */
+    --tracking-tighter: -0.025em;
+}
+
 :root {
     --color-brand-orange: #f97316;
     --color-brand-orange-hover: #ea580c;
     --color-bg-dark: #000000;
     --color-card-bg: rgba(255, 255, 255, 0.03);
-    --font-inter: 'Inter', system-ui, sans-serif;
-    --font-outfit: 'Outfit', sans-serif;
 }
 
 html {
@@ -27,8 +32,10 @@ h2,
 h3,
 h4,
 h5,
-h6 {
+h6,
+.font-outfit {
     font-family: var(--font-outfit);
+    word-spacing: 0.08em;
 }
 
 .glass {

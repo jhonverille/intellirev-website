@@ -1,5 +1,5 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useCallback, useRef, useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import ProjectModal from './ProjectModal';
 
 // Real projects by Jhon Verille, as described on portfolio.intellirev.space
@@ -46,6 +46,7 @@ const ProjectGallery = () => {
     const [width, setWidth] = useState(0);
     const [selectedProject, setSelectedProject] = useState(null);
     const carouselRef = useRef();
+    const closeProject = useCallback(() => setSelectedProject(null), []);
 
     useEffect(() => {
         const updateWidth = () => {
@@ -74,7 +75,7 @@ const ProjectGallery = () => {
                     </h2>
                     <p className="text-gray-500 max-w-xl ml-auto text-lg font-medium mt-4">
                         Automation projects built by our founder, Jhon Verille. <br />
-                        <span className="text-orange-500/50 text-sm uppercase tracking-widest font-bold">Click and drag to explore →</span>
+                        <span className="text-orange-500/50 text-sm uppercase tracking-widest font-bold">Swipe or drag to explore →</span>
                     </p>
                 </div>
 
@@ -109,7 +110,8 @@ const ProjectGallery = () => {
                                 <div className="absolute inset-0 flex flex-col justify-end p-10 z-20 space-y-4">
                                     <span className="text-[10px] text-orange-500 font-bold uppercase tracking-[0.3em]">{project.info}</span>
                                     <h3 className="text-3xl font-black uppercase tracking-tighter">{project.title}</h3>
-                                    <p className="text-gray-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-y-4 group-hover:translate-y-0 transform">
+                                    {/* Always visible on touch screens; revealed on hover or keyboard focus elsewhere */}
+                                    <p className="text-gray-400 text-sm font-medium transition duration-500 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
                                         {project.desc}
                                     </p>
                                     <button
@@ -145,7 +147,7 @@ const ProjectGallery = () => {
             <ProjectModal
                 project={selectedProject}
                 isOpen={!!selectedProject}
-                onClose={() => setSelectedProject(null)}
+                onClose={closeProject}
             />
         </section>
     );

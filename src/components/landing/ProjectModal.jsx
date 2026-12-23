@@ -1,8 +1,49 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink } from 'lucide-react';
 
 const ProjectModal = ({ project, isOpen, onClose }) => {
+    const dialogRef = useRef(null);
+    const closeRef = useRef(null);
+
+    // While open: Escape closes, Tab stays inside, the page behind does not scroll.
+    // On close, focus returns to the button that opened it.
+    useEffect(() => {
+        if (!isOpen) return undefined;
+
+        const opener = document.activeElement;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        closeRef.current?.focus();
+
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                onClose();
+                return;
+            }
+            if (event.key !== 'Tab' || !dialogRef.current) return;
+
+            const items = dialogRef.current.querySelectorAll('a[href], button');
+            const first = items[0];
+            const last = items[items.length - 1];
+            const outside = !dialogRef.current.contains(document.activeElement);
+            if (event.shiftKey && (outside || document.activeElement === first)) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && (outside || document.activeElement === last)) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+
+        document.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.removeEventListener('keydown', onKeyDown);
+            document.body.style.overflow = previousOverflow;
+            opener?.focus?.({ preventScroll: true });
+        };
+    }, [isOpen, onClose]);
+
     if (!project) return null;
 
     return (
@@ -20,6 +61,10 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
 
                     {/* Modal Content */}
                     <motion.div
+                        ref={dialogRef}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="project-title"
                         initial={{ opacity: 0, scale: 0.9, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -28,6 +73,9 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                     >
                         {/* Close Button */}
                         <button
+                            ref={closeRef}
+                            type="button"
+                            aria-label="Close project"
                             onClick={onClose}
                             className="absolute top-6 right-6 z-50 p-2 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-colors"
                         >
@@ -56,9 +104,9 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                                         </motion.div>
                                         <div className="absolute inset-0 flex items-center justify-center">
                                             <div className="w-32 h-32 bg-orange-500/20 blur-3xl rounded-full" />
-                                            <h2 className="text-6xl font-black uppercase tracking-tighter opacity-10 select-none">
+                                            <span aria-hidden="true" className="font-outfit text-6xl font-black uppercase tracking-tighter opacity-10 select-none">
                                                 {project.title.split(' ')[0]}
-                                            </h2>
+                                            </span>
                                         </div>
                                     </div>
                                 </>
@@ -78,7 +126,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                                 {/* Header */}
                                 <div>
                                     <span className="text-orange-500 text-xs font-bold uppercase tracking-widest">{project.info}</span>
-                                    <h2 className="text-4xl font-black uppercase tracking-tighter mt-2">{project.title}</h2>
+                                    <h2 id="project-title" className="text-4xl font-black uppercase tracking-tighter mt-2">{project.title}</h2>
                                     <p className="text-gray-400 mt-4 leading-relaxed font-medium">
                                         {project.desc}
                                     </p>
