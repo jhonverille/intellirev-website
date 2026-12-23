@@ -62,7 +62,7 @@ const ConcentricHero = () => {
                         variants={containerVariants}
                         initial="hidden"
                         animate="visible"
-                        className="text-[3.4rem] sm:text-7xl md:text-9xl font-black tracking-tighter leading-none text-white"
+                        className="text-[min(13vw,3.4rem)] whitespace-nowrap sm:text-7xl md:text-[min(15vw,8rem)] font-black tracking-tighter leading-none text-white"
                     >
                         {"INTELLIREV".split("").map((char, i) => (
                             <motion.span key={i} variants={charVariants} className="inline-block">

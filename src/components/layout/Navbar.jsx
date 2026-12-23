@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { PopupModal } from 'react-calendly';
 import { site } from '../../config/site';
@@ -8,12 +8,23 @@ const menu = ['Services', 'Work', ...(testimonials.length > 0 ? ['Testimonials']
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    // Clear over the hero, solid once content scrolls underneath
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 20);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     return (
         <motion.nav
             initial={{ y: -100 }}
             animate={{ y: 0 }}
-            className="fixed top-0 left-0 right-0 z-50 py-6 px-5 md:px-10"
+            className={`fixed top-0 left-0 right-0 z-50 px-5 md:px-10 border-b transition-[padding,background-color,border-color] duration-300 ${
+                scrolled ? 'py-3 bg-black/90 backdrop-blur-md border-white/10' : 'py-6 border-transparent'
+            }`}
         >
             <div className="max-w-7xl mx-auto flex justify-between items-center">
                 <a href="#home" className="flex items-center gap-2 group cursor-pointer">
