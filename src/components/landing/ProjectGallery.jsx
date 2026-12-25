@@ -5,6 +5,24 @@ import ProjectModal from './ProjectModal';
 // Real projects by Jhon Verille, as described on portfolio.intellirev.space
 const projects = [
     {
+        title: "AI Mock Call Simulator",
+        info: "AI Application",
+        desc: "Lets sales and support agents practice calls out loud with an AI customer, then scores them.",
+        problem: "New agents usually learn on real customers. Role-play with a manager takes two people, is hard to repeat, and the feedback depends on who is listening.",
+        techStack: ["JavaScript", "Firebase", "OpenRouter", "ElevenLabs"],
+        image: "/projects/mock-call-simulator.webp",
+        link: "https://portfolio.intellirev.space/projects/kZge9G7vvQlUJe4WiKHO"
+    },
+    {
+        title: "Townhall",
+        info: "Web Application",
+        desc: "Brings company news, departments, recognition and perks into one place.",
+        problem: "Company news, team information and recognition usually end up scattered across chat threads and spreadsheets. Updates get buried, and good work goes unnoticed.",
+        techStack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+        image: "/projects/townhall.webp",
+        link: "https://portfolio.intellirev.space/projects/GaNLD2cG0TxwdhXz8hQT"
+    },
+    {
         title: "Resume Screening",
         info: "Human Resources",
         desc: "Automates the first review of incoming job applications.",
@@ -74,7 +92,7 @@ const ProjectGallery = () => {
                         Selected <span className="text-orange-500">Projects</span>
                     </h2>
                     <p className="text-gray-500 max-w-xl ml-auto text-lg font-medium mt-4">
-                        Automation projects built by our founder, Jhon Verille. <br />
+                        Automations and apps built by our founder, Jhon Verille. <br />
                         <span className="text-orange-500/50 text-sm uppercase tracking-widest font-bold">Swipe or drag to explore →</span>
                     </p>
                 </div>
@@ -127,7 +145,9 @@ const ProjectGallery = () => {
                                     {project.image ? (
                                         <img
                                             src={project.image}
-                                            className="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-700"
+                                            loading="lazy"
+                                            draggable={false}
+                                            className="absolute inset-x-0 top-0 w-full h-[58%] object-cover object-top opacity-80 [mask-image:linear-gradient(to_bottom,black_40%,transparent_92%)] group-hover:scale-105 transition-transform duration-700"
                                             alt={project.title}
                                         />
                                     ) : (

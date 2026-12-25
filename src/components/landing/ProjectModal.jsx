@@ -77,7 +77,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                             type="button"
                             aria-label="Close project"
                             onClick={onClose}
-                            className="absolute top-6 right-6 z-50 p-2 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-colors"
+                            className="absolute top-6 right-6 z-50 p-2 bg-black/70 hover:bg-black rounded-full border border-white/10 transition-colors"
                         >
                             <X className="w-5 h-5" />
                         </button>
@@ -87,7 +87,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                             {project.image ? (
                                 <img
                                     src={project.image}
-                                    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700"
+                                    className="absolute inset-0 w-full h-full object-cover object-top opacity-80 [mask-image:linear-gradient(to_bottom,black_20%,transparent_65%)] md:[mask-image:linear-gradient(to_bottom,black_45%,transparent_80%)]"
                                     alt={project.title}
                                 />
                             ) : (
@@ -157,12 +157,12 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                                 {/* Actions */}
                                                                     <div className="pt-6 flex gap-4">
                                         <a
-                                            href="https://portfolio.intellirev.space/#projects"
+                                            href={project.link ?? "https://portfolio.intellirev.space/#projects"}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="flex-1 bg-orange-500 hover:bg-orange-600 text-black px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
                                         >
-                                            See Our Founder&apos;s Portfolio <ExternalLink className="w-4 h-4" />
+                                            {project.link ? "Read the Full Case Study" : "See Our Founder's Portfolio"} <ExternalLink className="w-4 h-4" />
                                         </a>
                                     </div>
                             </div>
