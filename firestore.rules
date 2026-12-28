@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Only this account can edit the site: jhonverille@intellirev.space
+    // Only this account can edit the site: the site owner
     function isAdmin() {
       return request.auth != null && request.auth.uid == 'GPnvrDVUxlcU6myHs3uuG9DSFmO2';
     }
