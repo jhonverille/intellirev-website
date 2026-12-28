@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Mail, Calendar, ExternalLink } from 'lucide-react';
 import { PopupModal } from 'react-calendly';
 import { site } from '../../config/site';
+import { useContent } from '../../hooks/useContent';
 import BackgroundVideo from '../common/BackgroundVideo';
 
 
 const ContactSection = () => {
+    const { settings } = useContent();
     const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
 
     return (
@@ -23,16 +25,14 @@ const ContactSection = () => {
                         Let&apos;s <br /> <span className="text-orange-500">Talk.</span>
                     </h2>
                     <p className="text-gray-400 max-w-md text-lg font-medium mt-4">
-                        {site.launched
-                            ? 'Tell us what you would like to automate, or book a call.'
-                            : 'We are getting ready to launch. Email us about what you would like to automate.'}
+                        {settings.contactText}
                     </p>
                 </div>
 
                 <div className="flex-1 w-full">
                     <div className="glass p-8 md:p-12 rounded-[40px] orange-glow space-y-4">
                         <a
-                            href={`mailto:${site.email}?subject=${encodeURIComponent('Automation inquiry')}`}
+                            href={`mailto:${settings.email}?subject=${encodeURIComponent('Automation inquiry')}`}
                             className="w-full py-5 px-6 bg-orange-500 text-black font-black uppercase tracking-widest rounded-full hover:bg-white transition-all flex items-center justify-center gap-3"
                         >
                             <Mail size={18} /> Email Us
@@ -47,18 +47,18 @@ const ContactSection = () => {
                             </button>
                         )}
                         <a
-                            href={site.founderUrl}
+                            href={settings.founderUrl}
                             className="w-full py-5 px-6 bg-white/5 border border-white/10 text-white font-bold uppercase tracking-widest rounded-full hover:bg-white/10 transition-all flex items-center justify-center gap-3"
                         >
                             <ExternalLink size={18} /> Meet the Founder
                         </a>
-                        <p className="text-center text-gray-400 text-sm pt-2">{site.email}</p>
+                        <p className="text-center text-gray-400 text-sm pt-2">{settings.email}</p>
                     </div>
                 </div>
             </div>
 
             <PopupModal
-                url={site.bookingUrl}
+                url={settings.bookingUrl}
                 onModalClose={() => setIsCalendlyOpen(false)}
                 open={isCalendlyOpen}
                 rootElement={document.getElementById('root')}

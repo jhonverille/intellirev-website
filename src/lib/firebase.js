@@ -1,37 +1,22 @@
-import { initializeApp } from "firebase/app";
-import { getAuth, setPersistence, browserSessionPersistence } from "firebase/auth";
-import { getFirestore, enableIndexedDbPersistence, connectFirestoreEmulator } from "firebase/firestore";
-import { getStorage } from "firebase/storage";
+import { initializeApp } from 'firebase/app';
+import { browserSessionPersistence, connectAuthEmulator, getAuth, setPersistence } from 'firebase/auth';
+import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 
-const firebaseConfig = {
+// Used only by the admin panel. The public site reads its content through lib/content.js.
+const app = initializeApp({
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
     authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
     projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-    appId: import.meta.env.VITE_FIREBASE_APP_ID
-};
+    appId: import.meta.env.VITE_FIREBASE_APP_ID,
+});
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-
-// Initialize services
 export const auth = getAuth(app);
-// Set session persistence (logs out when tab/window is closed)
-setPersistence(auth, browserSessionPersistence);
-
 export const db = getFirestore(app);
-export const storage = getStorage(app);
 
-// Enable offline persistence for better performance
-if (typeof window !== 'undefined') {
-    enableIndexedDbPersistence(db).catch((err) => {
-        if (err.code === 'failed-precondition') {
-            console.warn('Persistence failed: Multiple tabs open');
-        } else if (err.code === 'unimplemented') {
-            console.warn('Persistence not available in this browser');
-        }
-    });
+if (import.meta.env.VITE_USE_EMULATORS === 'true') {
+    connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+    connectFirestoreEmulator(db, '127.0.0.1', 8080);
 }
 
-export default app;
+// Signs out when the tab is closed
+setPersistence(auth, browserSessionPersistence);

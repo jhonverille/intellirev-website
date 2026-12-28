@@ -1,7 +1,29 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // The site does not use the database yet, so nobody has access
+    // Only this account can edit the site: jhonverille@intellirev.space
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'GPnvrDVUxlcU6myHs3uuG9DSFmO2';
+    }
+
+    // Everything the site shows, edited at /admin
+    match /site/content {
+      allow get: if true;
+      allow write: if isAdmin();
+    }
+
+    // The admin page reads this to find out whether the signed-in account is the admin
+    match /site/admin_check {
+      allow get: if isAdmin();
+    }
+
+    // Pictures uploaded at /admin
+    match /site_images/{image} {
+      allow get: if true;
+      allow create, delete: if isAdmin();
+    }
+
+    // Nothing else is open to anyone, including old collections and inquiries
     match /{document=**} {
       allow read, write: if false;
     }

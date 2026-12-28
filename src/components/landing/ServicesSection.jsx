@@ -1,35 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import BackgroundVideo from '../common/BackgroundVideo';
-
-const services = [
-    {
-        title: "24/7 AI Chatbot",
-        desc: "Answers common customer questions day or night, and hands over the rest.",
-        iconName: "MessageSquare",
-        stats: "RAG / Vector search"
-    },
-    {
-        title: "Automated Workflows",
-        desc: "Connects your apps so repetitive work runs on its own.",
-        iconName: "Zap",
-        stats: "n8n / Make / Zapier"
-    },
-    {
-        title: "AI-Powered SEO",
-        desc: "AI-assisted keyword research and website audits.",
-        iconName: "Search",
-        stats: "Keywords / Audits"
-    },
-    {
-        title: "AI Content Generation",
-        desc: "Drafts and schedules social posts that match your brand.",
-        iconName: "PenTool",
-        stats: "Text / Image / Video"
-    }
-];
+import { useContent } from '../../hooks/useContent';
 
 const ServicesSection = () => {
+    const { services, settings } = useContent();
+
     return (
         <section id="services" className="relative py-32 px-6 overflow-hidden">
             {/* Video Background */}
@@ -46,7 +22,7 @@ const ServicesSection = () => {
                         Our <span className="text-orange-500">Capabilities</span>
                     </h2>
                     <p className="text-gray-500 max-w-xl text-lg font-medium">
-                        What we build.
+                        {settings.servicesIntro}
                     </p>
                 </div>
 
@@ -55,7 +31,7 @@ const ServicesSection = () => {
 
                         return (
                             <motion.div
-                                key={service.title}
+                                key={service.id}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}

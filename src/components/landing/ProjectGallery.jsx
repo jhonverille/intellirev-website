@@ -1,65 +1,11 @@
 import React, { useCallback, useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import ProjectModal from './ProjectModal';
-
-// Real projects by Jhon Verille, as described on portfolio.intellirev.space
-const projects = [
-    {
-        title: "AI Mock Call Simulator",
-        info: "AI Application",
-        desc: "Lets sales and support agents practice calls out loud with an AI customer, then scores them.",
-        problem: "New agents usually learn on real customers. Role-play with a manager takes two people, is hard to repeat, and the feedback depends on who is listening.",
-        techStack: ["JavaScript", "Firebase", "OpenRouter", "ElevenLabs"],
-        image: "/projects/mock-call-simulator.webp",
-        link: "https://portfolio.intellirev.space/projects/kZge9G7vvQlUJe4WiKHO"
-    },
-    {
-        title: "Townhall",
-        info: "Web Application",
-        desc: "Brings company news, departments, recognition and perks into one place.",
-        problem: "Company news, team information and recognition usually end up scattered across chat threads and spreadsheets. Updates get buried, and good work goes unnoticed.",
-        techStack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
-        image: "/projects/townhall.webp",
-        link: "https://portfolio.intellirev.space/projects/GaNLD2cG0TxwdhXz8hQT"
-    },
-    {
-        title: "Resume Screening",
-        info: "Human Resources",
-        desc: "Automates the first review of incoming job applications.",
-        problem: "HR teams were overwhelmed by a high volume of applications, spending hours screening resumes by hand and struggling to see which recruitment channels worked best.",
-        techStack: ["n8n", "Google Forms", "Google Sheets"]
-    },
-    {
-        title: "Interview Scheduling",
-        info: "Human Resources",
-        desc: "Coordinates interview bookings without the back-and-forth.",
-        problem: "Coordinating interviews was manual and error-prone, with HR staff juggling emails, calendar invites and Zoom links.",
-        techStack: ["n8n", "Google Sheets", "Google Calendar"]
-    },
-    {
-        title: "Invoice Tracking",
-        info: "Finance",
-        desc: "Tracks invoices and payments, and handles follow-ups.",
-        problem: "Inconsistent invoicing, missed payments and slow manual follow-ups were hurting cash flow and client relationships.",
-        techStack: ["n8n", "Google Sheets", "Gmail"]
-    },
-    {
-        title: "Social Media Content",
-        info: "Marketing",
-        desc: "Keeps a daily posting schedule running.",
-        problem: "Keeping up a consistent daily presence took too much time, which led to missed posts and ignored seasonal trends.",
-        techStack: ["n8n", "Facebook Graph API", "Google Sheets"]
-    },
-    {
-        title: "Messenger Chatbot",
-        info: "AI Chatbot",
-        desc: "Answers vehicle inquiries and books appointments in Messenger.",
-        problem: "A car dealership was losing leads to slow replies and disorganized appointment scheduling on Facebook Messenger.",
-        techStack: ["n8n", "Facebook Messenger API", "Meta Graph API"]
-    }
-];
+import ContentImage from '../common/ContentImage';
+import { useContent } from '../../hooks/useContent';
 
 const ProjectGallery = () => {
+    const { projects, settings } = useContent();
     const constraintsRef = useRef(null);
     const [width, setWidth] = useState(0);
     const [selectedProject, setSelectedProject] = useState(null);
@@ -76,7 +22,7 @@ const ProjectGallery = () => {
         updateWidth();
         window.addEventListener('resize', updateWidth);
         return () => window.removeEventListener('resize', updateWidth);
-    }, []);
+    }, [projects.length]);
 
     return (
         <section id="work" className="py-32 px-6 bg-[#050505] overflow-hidden">
@@ -92,7 +38,7 @@ const ProjectGallery = () => {
                         Selected <span className="text-orange-500">Projects</span>
                     </h2>
                     <p className="text-gray-500 max-w-xl ml-auto text-lg font-medium mt-4">
-                        Automations and apps built by our founder, Jhon Verille. <br />
+                        {settings.projectsIntro} <br />
                         <span className="text-orange-500/50 text-sm uppercase tracking-widest font-bold">Swipe or drag to explore →</span>
                     </p>
                 </div>
@@ -110,7 +56,7 @@ const ProjectGallery = () => {
                     >
                         {projects.map((project, i) => (
                             <motion.div
-                                key={project.title}
+                                key={project.id}
                                 initial={{ opacity: 0, x: 100 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
@@ -143,7 +89,7 @@ const ProjectGallery = () => {
                                 {/* Visual Support */}
                                 <div className="absolute inset-0 -z-0 bg-[#0a0a0a] flex items-center justify-center">
                                     {project.image ? (
-                                        <img
+                                        <ContentImage
                                             src={project.image}
                                             loading="lazy"
                                             draggable={false}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink } from 'lucide-react';
+import ContentImage from '../common/ContentImage';
 
 const ProjectModal = ({ project, isOpen, onClose }) => {
     const dialogRef = useRef(null);
@@ -85,7 +86,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                         {/* Left Side: Visuals */}
                         <div className="w-full md:w-1/2 h-64 md:h-auto bg-[#0f0f0f] relative overflow-hidden flex items-center justify-center">
                             {project.image ? (
-                                <img
+                                <ContentImage
                                     src={project.image}
                                     className="absolute inset-0 w-full h-full object-cover object-top opacity-80 [mask-image:linear-gradient(to_bottom,black_20%,transparent_65%)] md:[mask-image:linear-gradient(to_bottom,black_45%,transparent_80%)]"
                                     alt={project.title}
@@ -157,7 +158,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                                 {/* Actions */}
                                                                     <div className="pt-6 flex gap-4">
                                         <a
-                                            href={project.link ?? "https://portfolio.intellirev.space/#projects"}
+                                            href={project.link || "https://portfolio.intellirev.space/#projects"}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="flex-1 bg-orange-500 hover:bg-orange-600 text-black px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"

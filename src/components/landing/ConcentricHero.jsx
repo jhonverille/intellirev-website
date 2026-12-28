@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PopupModal } from 'react-calendly';
 import { site } from '../../config/site';
+import { useContent } from '../../hooks/useContent';
 
 const ConcentricHero = () => {
+    const { settings } = useContent();
     const [isOpen, setIsOpen] = useState(false);
     const [wordIndex, setWordIndex] = React.useState(0);
     const words = ["intelligence", "automation", "efficiency", "excellence"];
@@ -91,7 +93,10 @@ const ConcentricHero = () => {
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1, delay: 1 }}
                 >
-                    We connect your apps, automate repetitive work and build <span className="text-white">AI assistants</span> that help your team.
+                    {/* Words between ** are shown in white */}
+                    {settings.heroText.split('**').map((part, i) =>
+                        i % 2 ? <span key={i} className="text-white">{part}</span> : part
+                    )}
                 </motion.p>
 
                 <motion.div
@@ -120,7 +125,7 @@ const ConcentricHero = () => {
             </div>
 
             <PopupModal
-                url={site.bookingUrl}
+                url={settings.bookingUrl}
                 onModalClose={() => setIsOpen(false)}
                 open={isOpen}
                 rootElement={document.getElementById('root')}

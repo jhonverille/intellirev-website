@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { testimonials } from '../../config/testimonials';
-
+import ContentImage from '../common/ContentImage';
+import { useContent } from '../../hooks/useContent';
 
 const Testimonials = () => {
+    const { testimonials } = useContent();
     if (testimonials.length === 0) return null;
 
     // Create a double list for seamless looping
@@ -45,11 +46,13 @@ const Testimonials = () => {
                             className="glass p-10 md:p-12 rounded-[40px] space-y-8 inline-block w-[350px] md:w-[500px] whitespace-normal"
                         >
                             <div className="flex items-center gap-4">
-                                <img
-                                    src={t.img || t.imageUrl}
-                                    alt={t.name}
-                                    className="w-14 h-14 rounded-full border-2 border-orange-500/50 object-cover"
-                                />
+                                {t.image && (
+                                    <ContentImage
+                                        src={t.image}
+                                        alt={t.name}
+                                        className="w-14 h-14 rounded-full border-2 border-orange-500/50 object-cover"
+                                    />
+                                )}
                                 <div>
                                     <h4 className="font-bold uppercase tracking-tight text-white">{t.name}</h4>
                                     <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">{t.role}</p>

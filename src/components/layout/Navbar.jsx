@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { PopupModal } from 'react-calendly';
 import { site } from '../../config/site';
-import { testimonials } from '../../config/testimonials';
-
-const menu = ['Services', 'Work', ...(testimonials.length > 0 ? ['Testimonials'] : []), 'FAQ', 'Contact'];
+import { useContent } from '../../hooks/useContent';
 
 const Navbar = () => {
+    const { testimonials, settings } = useContent();
+    const menu = ['Services', 'Work', ...(testimonials.length > 0 ? ['Testimonials'] : []), 'FAQ', 'Contact'];
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
@@ -105,7 +105,7 @@ const Navbar = () => {
             )}
 
             <PopupModal
-                url={site.bookingUrl}
+                url={settings.bookingUrl}
                 onModalClose={() => setIsOpen(false)}
                 open={isOpen}
                 rootElement={document.getElementById('root')}

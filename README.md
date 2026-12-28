@@ -128,6 +128,18 @@ npm run preview  # Preview production build
 
 ---
 
+## ✏️ Editing the Site
+
+Sign in at https://ai.intellirev.space/admin to edit projects, services, questions, testimonials, text and links. Changes go live as soon as they are saved.
+
+- Everything is stored in one Firestore record, `site/content`. Uploaded pictures are in `site_images`.
+- Until a section is saved for the first time, the site shows the version in `src/config/defaultContent.js`.
+- Only the account named in `firestore.rules` can make changes.
+
+To test against a local database instead of the live one (needs Java), run `firebase emulators:start --only auth,firestore`, then start the site with `VITE_USE_EMULATORS=true`.
+
+---
+
 ## 🔥 Deployment
 
 ### Deploy Website

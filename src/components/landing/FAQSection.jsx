@@ -1,27 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
-import { site } from '../../config/site';
-
-const faqs = [
-    // Shown only until launch
-    ...(site.launched ? [] : [{
-        question: "Are you taking on clients yet?",
-        answer: "Not yet. We are getting ready to launch. You can email us in the meantime and tell us what you would like to automate."
-    }]),
-    {
-        question: "What can you automate?",
-        answer: "Repetitive work that moves information between apps, such as screening resumes, scheduling interviews, tracking invoices, posting to social media and answering common customer questions."
-    },
-    {
-        question: "Which tools do you work with?",
-        answer: "Mainly n8n, Make, Zapier and GoHighLevel, along with AI models for chatbots and voice agents."
-    },
-    {
-        question: "Who is behind Intellirev?",
-        answer: `Intellirev was founded by ${site.founder}, an automation specialist from the Philippines.`
-    }
-];
+import { useContent } from '../../hooks/useContent';
 
 const FAQItem = ({ question, answer, isOpen, onClick }) => {
     return (
@@ -57,6 +37,7 @@ const FAQItem = ({ question, answer, isOpen, onClick }) => {
 };
 
 const FAQSection = () => {
+    const { faqs, settings } = useContent();
     const [openIndex, setOpenIndex] = useState(0);
 
     return (
@@ -67,14 +48,14 @@ const FAQSection = () => {
                         Common <span className="text-orange-500">Queries</span>
                     </h2>
                     <p className="text-gray-500 text-lg font-medium">
-                        A few things people ask.
+                        {settings.faqIntro}
                     </p>
                 </div>
 
                 <div className="glass rounded-[40px] p-8 md:p-12">
                     {faqs.map((faq, i) => (
                         <FAQItem
-                            key={faq.question}
+                            key={faq.id}
                             question={faq.question}
                             answer={faq.answer}
                             isOpen={openIndex === i}

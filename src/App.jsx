@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import ConcentricHero from './components/landing/ConcentricHero';
 import ServicesSection from './components/landing/ServicesSection';
@@ -8,9 +8,16 @@ import Testimonials from './components/landing/Testimonials';
 import FAQSection from './components/landing/FAQSection';
 import ContactSection from './components/landing/ContactSection';
 import { site } from './config/site';
+import { ContentContext, useLatestContent } from './hooks/useContent';
+
+// Loaded only at /admin, so visitors don't download it
+const Admin = lazy(() => import('./components/admin/Admin'));
 
 const LandingPage = () => {
+    const content = useLatestContent();
+
     return (
+        <ContentContext value={content}>
         <div className="relative overflow-hidden bg-[#000000]">
             {/* Background Ambience */}
             <div className="fixed top-0 left-0 w-full h-full pointer-events-none -z-10">
@@ -44,6 +51,7 @@ const LandingPage = () => {
             </footer>
 
         </div>
+        </ContentContext>
     );
 };
 
@@ -52,6 +60,8 @@ function App() {
         <Router>
             <Routes>
                 <Route path="/" element={<LandingPage />} />
+                <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
+                <Route path="/login" element={<Navigate to="/admin" replace />} />
                 <Route path="*" element={<LandingPage />} />
             </Routes>
         </Router>
