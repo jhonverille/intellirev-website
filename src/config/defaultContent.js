@@ -67,6 +67,26 @@ export const defaultContent = {
             link: "https://portfolio.intellirev.space/projects/GaNLD2cG0TxwdhXz8hQT"
         },
         {
+            id: "work-hub",
+            title: "Work Hub",
+            info: "Web Application",
+            desc: "Keeps a team's tasks, projects, notes and links in one shared workspace.",
+            problem: "Tasks, project files and notes were scattered across different apps, so finding things took time and work was easy to lose track of.",
+            techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase"],
+            image: "/projects/work-hub.webp",
+            link: "https://portfolio.intellirev.space/projects/aD8ThPwvfYHNilW88KgY"
+        },
+        {
+            id: "zugba-grill",
+            title: "Zugba Grill",
+            info: "Restaurant Website",
+            desc: "A demo restaurant website with an admin page for editing the menu.",
+            problem: "Menus, prices and opening hours change often, and waiting on a developer for each update is slow. This demo, for a made-up restaurant, lets staff change them from an admin page.",
+            techStack: ["React", "TypeScript", "Material UI", "Firebase"],
+            image: "/projects/zugba-grill.webp",
+            link: "https://zugba-grill-web.web.app"
+        },
+        {
             id: "resume-screening",
             title: "Resume Screening",
             info: "Human Resources",

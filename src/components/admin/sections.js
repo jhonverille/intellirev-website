@@ -14,7 +14,7 @@ export const sections = [
             { name: 'problem', label: 'The challenge', type: 'textarea', required: true, maxLength: 1000 },
             { name: 'techStack', label: 'Tools used', type: 'list', hint: 'Separate them with commas' },
             { name: 'image', label: 'Picture', type: 'image' },
-            { name: 'link', label: 'Case study link', type: 'url', hint: 'Leave empty to link to your portfolio' },
+            { name: 'link', label: 'Link', type: 'url', hint: 'A case study on your portfolio, or the live website. Leave empty to link to your portfolio' },
         ],
     },
     {

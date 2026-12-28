@@ -3,6 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink } from 'lucide-react';
 import ContentImage from '../common/ContentImage';
 
+const linkLabel = (link) => {
+    if (!link) return "See Our Founder's Portfolio";
+    return link.startsWith('https://portfolio.intellirev.space/') ? 'Read the Full Case Study' : 'Visit the Website';
+};
+
 const ProjectModal = ({ project, isOpen, onClose }) => {
     const dialogRef = useRef(null);
     const closeRef = useRef(null);
@@ -163,7 +168,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                                             rel="noopener noreferrer"
                                             className="flex-1 bg-orange-500 hover:bg-orange-600 text-black px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
                                         >
-                                            {project.link ? "Read the Full Case Study" : "See Our Founder's Portfolio"} <ExternalLink className="w-4 h-4" />
+                                            {linkLabel(project.link)} <ExternalLink className="w-4 h-4" />
                                         </a>
                                     </div>
                             </div>
